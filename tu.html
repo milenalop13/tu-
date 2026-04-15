@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: 'Courier New', monospace;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    /* TEXTO */
+    #texto {
+        font-size: 40px;
+        max-width: 80%;
+        border-right: 3px solid white;
+        overflow: hidden;
+        word-wrap: break-word;
+    }
+
+    @keyframes parpadeo {
+        50% { border-color: transparent }
+    }
+
+    .cursor {
+        animation: parpadeo 1s infinite;
+    }
+
+    /* ESTRELLAS */
+    .estrella {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        animation: parpadear 2s infinite;
+    }
+
+    @keyframes parpadear {
+        0%,100% { opacity: 0 }
+        50% { opacity: 1 }
+    }
+
+    /* CORAZONES */
+    .corazon {
+        position: absolute;
+        color: pink;
+        animation: subir 5s linear infinite;
+    }
+
+    @keyframes subir {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="texto"></div>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const mensajes = [
+        "Te extraño 💔",
+        "Si pudiera pedir un deseo, no sería tenerlo todo… sería simplemente verte de nuevo 💫"
+    ];
+
+    let index = 0;
+    const texto = document.getElementById("texto");
+
+    function escribirTexto(mensaje, i = 0) {
+        if (i < mensaje.length) {
+            texto.innerHTML = mensaje.substring(0, i + 1) + "<span class='cursor'>|</span>";
+            setTimeout(() => escribirTexto(mensaje, i + 1), 50);
+        } else {
+            texto.innerHTML = mensaje;
+        }
+    }
+
+    function cambiarMensaje() {
+        escribirTexto(mensajes[index]);
+        index++;
+
+        if (index < mensajes.length) {
+            setTimeout(cambiarMensaje, 5000);
+        }
+    }
+
+    cambiarMensaje();
+
+    // ESTRELLAS
+    for (let i = 0; i < 100; i++) {
+        let estrella = document.createElement("div");
+        estrella.className = "estrella";
+        estrella.style.top = Math.random() * 100 + "vh";
+        estrella.style.left = Math.random() * 100 + "vw";
+        estrella.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(estrella);
+    }
+
+    // CORAZONES
+    function crearCorazon() {
+        let corazon = document.createElement("div");
+        corazon.className = "corazon";
+        corazon.innerHTML = "💖";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 5000);
+    }
+
+    setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
